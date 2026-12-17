@@ -66,3 +66,14 @@ form button:hover {
 .bad {
   background-color: rgb(195, 3, 3);
 }
+
+.paragrafo-resultado {
+  padding: 10px 20px;
+}
+
+.abaixo-peso { background-color: #60a5fa; color: #fff; }
+.normal      { background-color: #22c55e; color: #fff; }
+.sobrepeso   { background-color: #eab308; color: #111; }
+.obesidade-1 { background-color: #f97316; color: #fff; }
+.obesidade-2 { background-color: #ef4444; color: #fff; }
+.obesidade-3 { background-color: #991b1b; color: #fff; }

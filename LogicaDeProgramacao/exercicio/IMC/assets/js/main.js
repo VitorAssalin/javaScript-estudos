@@ -3,7 +3,7 @@ const form = document.querySelector(".form");
 
 form.addEventListener('submit', function (event) {
     event.preventDefault();
-    const inputPeso = event.target.querySelector('#peso'); // -> informa o elemento que ta recenbendo o evento
+    const inputPeso = event.target.querySelector('#peso');
     const inputAltura = event.target.querySelector('#altura');
     
     const peso = Number(inputPeso.value);
@@ -11,7 +11,7 @@ form.addEventListener('submit', function (event) {
 
     if(!peso){
         setResultado('Peso Invalido', false);
-        return; //Vai parar aqui
+        return;
     }
     if(!altura){
         setResultado('Altura Invalida', false);
@@ -19,10 +19,10 @@ form.addEventListener('submit', function (event) {
     }
     
     const imc = getImc(peso, altura);
-    const nivelImc = getNivelImc (imc);
+    const nivelImc = getNivelImc(imc);
 
-    const msg = `Seu IMC é ${imc} (${nivelImc}).`;
-    setResultado(msg, true);
+    const msg = `Seu IMC é ${imc} (${nivelImc.texto}).`;
+    setResultado(msg, true, nivelImc.classe);
 });
 
 /*
@@ -36,46 +36,39 @@ Mais do que 40	  --->  Obesidade grau 3
  */
 
 function getNivelImc (imc) {
-    const nivel = ['Abaixo do peso' , 'Peso normal','Sobrepeso',
+    const nivel = ['Abaixo do peso', 'Peso normal', 'Sobrepeso',
          'Obesidade grau 1', 'Obesidade grau 2', 'Obesidade grau 3'];
 
-    if (imc >= 39.9) return nivel[5];
-    
-    if (imc >= 34.9) return nivel[4];
-    
-    if (imc >= 29.9) return nivel[3];
-
-    if (imc >= 24.9) return nivel[2];
-    
-    if (imc >= 18.5) return nivel[1];
-    
-    if (imc < 18.) return nivel[0];
-
+    // 2. <-- ALTERADO: retorna um objeto { texto, classe } e corrige 18. para 18.5
+    if (imc >= 39.9) return { texto: nivel[5], classe: 'obesidade-3' };
+    if (imc >= 34.9) return { texto: nivel[4], classe: 'obesidade-2' };
+    if (imc >= 29.9) return { texto: nivel[3], classe: 'obesidade-1' };
+    if (imc >= 24.9) return { texto: nivel[2], classe: 'sobrepeso' };
+    if (imc >= 18.5) return { texto: nivel[1], classe: 'normal' };
+    if (imc < 18.5) return { texto: nivel[0], classe: 'abaixo-peso' };
 }
 
-
 function getImc (peso, altura) {
-    const imc = peso = peso / altura ** 2;
+    const imc = peso / altura ** 2; // <-- removi o "peso =" duplicado
     return imc.toFixed(2);
 }
 
-
 function criaP() {
-    //Cria um paragrafo direto no JavaScript
     const p = document.createElement('p');
     return p;
 }
 
-function setResultado(msg, isValid) {
+// 3. <-- ALTERADO: recebe o parâmetro classe e adiciona ao <p>
+function setResultado(msg, isValid, classe = '') {
     const resultado = document.querySelector('#resultado');
     resultado.innerHTML = '';
 
-    
     const p = criaP();
     if (isValid){
-         p.classList.add('paragrafo-resultado');//Cria um classe direto no JavaScript    
+        p.classList.add('paragrafo-resultado');
+        if (classe) p.classList.add(classe);
     }else{
-        p.classList.add('bad')
+        p.classList.add('bad');
     }
     p.innerHTML = msg;
     resultado.appendChild(p);
