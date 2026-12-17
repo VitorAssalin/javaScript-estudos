@@ -39,7 +39,7 @@ function getNivelImc (imc) {
     const nivel = ['Abaixo do peso', 'Peso normal', 'Sobrepeso',
          'Obesidade grau 1', 'Obesidade grau 2', 'Obesidade grau 3'];
 
-    // 2. <-- ALTERADO: retorna um objeto { texto, classe } e corrige 18. para 18.5
+    //retorna um objeto { texto, classe } e corrige 18. para 18.5
     if (imc >= 39.9) return { texto: nivel[5], classe: 'obesidade-3' };
     if (imc >= 34.9) return { texto: nivel[4], classe: 'obesidade-2' };
     if (imc >= 29.9) return { texto: nivel[3], classe: 'obesidade-1' };
@@ -49,7 +49,7 @@ function getNivelImc (imc) {
 }
 
 function getImc (peso, altura) {
-    const imc = peso / altura ** 2; // <-- removi o "peso =" duplicado
+    const imc = peso / altura ** 2;
     return imc.toFixed(2);
 }
 
@@ -58,7 +58,7 @@ function criaP() {
     return p;
 }
 
-// 3. <-- ALTERADO: recebe o parâmetro classe e adiciona ao <p>
+//recebe o parâmetro classe e adiciona ao <p>
 function setResultado(msg, isValid, classe = '') {
     const resultado = document.querySelector('#resultado');
     resultado.innerHTML = '';
