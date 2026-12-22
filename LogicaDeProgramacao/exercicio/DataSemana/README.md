@@ -7,7 +7,7 @@ A estrutura base do projeto (HTML e CSS) foi desenvolvida a partir do **"Modelo"
 ## 🔗 Demonstração
 
 Acesse o projeto online pelo GitHub Pages:  
-[Visualizar projeto](https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/)
+[Visualizar projeto](https://vitorassalin.github.io/javaScript-estudos/LogicaDeProgramacao/exercicio/DataSemana/)
 
 ## 🛠️ Tecnologias Utilizadas
 
