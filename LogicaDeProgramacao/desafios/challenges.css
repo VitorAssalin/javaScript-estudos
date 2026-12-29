@@ -1,0 +1,224 @@
+﻿
+        :root {
+            color-scheme: dark;
+            --fundo: #121212;
+            --painel: #1e1e1e;
+            --texto: #f5f5f5;
+            --muted: #b8b8b8;
+            --borda: #3c3c3c;
+            --certo: #22c55e;
+            --errado: #ef4444;
+            --destaque: #facc15;
+        }
+
+        /* Faz o tamanho dos elementos incluir borda e padding. */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fundo);
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.5;
+        }
+
+        main {
+            width: min(900px, calc(100% - 32px));
+            margin: 32px auto 64px;
+        }
+
+        h1,
+        h2 {
+            margin-top: 0;
+        }
+
+        h1 {
+            color: var(--destaque);
+        }
+
+        .intro,
+        .challenge {
+            background: var(--painel);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .challenge h2 {
+            color: var(--destaque);
+        }
+
+        /* Bloco pai que reúne todos os challenges iniciantes. */
+        .level-block {
+            background: var(--painel);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .level-block > h2 {
+            color: var(--destaque);
+        }
+
+        .level-block.collapsed > :not(h2) {
+            display: none;
+        }
+
+        /* A seta fica à direita do título do challenge. */
+        .toggle-block,
+        .toggle-challenge {
+            float: right;
+            padding: 4px 10px;
+            background: #3a3a3a;
+            color: var(--texto);
+            font-size: 18px;
+        }
+
+        .toggle-block {
+            background: #3a3a3a;
+            color: var(--texto);
+        }
+
+        /* Quando recolhido, esconde tudo do challenge exceto o título. */
+        .challenge.collapsed > :not(h2) {
+            display: none;
+        }
+
+        .expected {
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .objective {
+            color: var(--destaque);
+            margin-bottom: 12px;
+        }
+
+        pre {
+            overflow-x: auto;
+            background: #0b0b0b;
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 16px;
+        }
+
+        code {
+            font-family: Consolas, "Courier New", monospace;
+        }
+
+        .line {
+            display: block;
+            margin-bottom: 8px;
+            white-space: pre-wrap;
+        }
+
+        .blank {
+            width: 72px;
+            padding: 4px 8px;
+            border: 2px solid var(--borda);
+            border-radius: 6px;
+            background: #2a2a2a;
+            color: var(--texto);
+            font: 16px Consolas, "Courier New", monospace;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .blank.small {
+            width: 54px;
+        }
+
+        .blank.medium {
+            width: 90px;
+        }
+
+        .blank.correct {
+            border-color: var(--certo);
+            background: #123d24;
+        }
+
+        /* Vermelho significa resposta incorreta. */
+        .blank.wrong {
+            border-color: var(--errado);
+            background: #3d1414;
+        }
+
+        .blank.empty {
+            border-color: var(--borda);
+            background: #2a2a2a;
+        }
+
+        .status {
+            display: inline-block;
+            min-width: 24px;
+            margin-left: 6px;
+            font-weight: bold;
+        }
+
+        .status.correct {
+            color: var(--certo);
+        }
+
+        .status.wrong {
+            color: var(--errado);
+        }
+
+        .feedback {
+            display: block;
+            min-height: 24px;
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .feedback.correct {
+            color: var(--certo);
+        }
+
+        .feedback.wrong {
+            color: var(--errado);
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .check {
+            background: var(--destaque);
+            color: #1a1a1a;
+        }
+
+        .clear {
+            background: #3a3a3a;
+            color: var(--texto);
+        }
+
+        .result {
+            min-height: 24px;
+            margin-top: 16px;
+            font-weight: bold;
+        }
+
+        .result.correct {
+            color: var(--certo);
+        }
+
+        .result.wrong {
+            color: var(--errado);
+        }
+    

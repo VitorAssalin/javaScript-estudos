@@ -1,0 +1,393 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges - Lógica de Programação</title>
+        <!-- O CSS fica separado para facilitar a leitura do HTML. -->
+    <link rel="stylesheet" href="./challenges.css">
+</head>
+<body>
+    <main>
+        <section class="intro">
+            <h1>Challenges - Lógica de Programação em JavaScript</h1>
+            <p>O objetivo destes challenges é desenvolver o raciocínio lógico aos poucos, começando por conceitos básicos e avançando para decisões compostas, funções, validações, DOM e eventos. Preencha as lacunas pensando no fluxo do código: o campo fica verde quando a resposta está correta, vermelho quando está incorreta e neutro quando está vazio.</p>
+            <p>Até o momento, os challenges abordam operadores de comparação, igualdade estrita, operadores lógicos <code>&amp;&amp;</code>, <code>||</code> e <code>!</code>, curto-circuito, valores falsy, estruturas <code>if/else</code>, operador ternário, <code>switch/case</code>, funções, parâmetros, retornos antecipados, validação de dados, fallback, faixas de valores, DOM, eventos de submit, <code>preventDefault</code>, conversão com <code>Number</code> e classificação composta.</p>
+        </section>
+
+        <!-- Um bloco pai reúne todos os desafios iniciantes. -->
+        <section class="level-block beginner-block" data-level="iniciante">
+            <h2>Challenges Iniciantes 
+                <button class="toggle-block" type="button" aria-label="Recolher todos os challenges" aria-expanded="true">▼</button></h2>
+            <p>Use operadores, números ou <code>break</code> conforme a lacuna.</p>
+
+        <section class="challenge" data-level="iniciante" data-challenge="1">
+            <h2>Challenge Iniciante 1 — Comparação, lógica e curto-circuito <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> identificar operadores de comparação e curto-circuito.</p>
+            <p><strong>Resumo do tema:</strong> operadores de comparação respondem <code>true</code> ou <code>false</code>; `&&` exige todas as partes verdadeiras; `||` precisa de pelo menos uma parte verdadeira; e o curto-circuito retorna o valor que fez a expressão parar.</p>
+            <p class="expected">Complete as lacunas para produzir os resultados esperados.</p>
+            <pre><code>
+<span class="line">const idade = 20;</span>
+<span class="line">const temCarteira = true;</span>
+<span class="line"></span>
+<span class="line">console.log(idade <input class="blank" data-answer=">="> 18); // true</span>
+<span class="line">console.log(idade <input class="blank" data-answer=">="> 20); // true</span>
+<span class="line">console.log(idade === '20'); // false</span>
+<span class="line">console.log(idade <input class="blank" data-answer="!=="> 20); // false</span>
+<span class="line">console.log(idade >= 18 <input class="blank" data-answer="&&"> temCarteira); // true</span>
+<span class="line">console.log(0 <input class="blank" data-answer="||"> 'visitante'); // visitante</span>
+<span class="line">console.log('Vitor' <input class="blank" data-answer="&&"> 0 <input class="blank" data-answer="&&"> 'Maria'); // 0</span>
+            </code></pre>
+            <div class="actions">
+                <button class="check" type="button">Verificar challenge</button>
+                <button class="clear" type="button">Limpar</button>
+            </div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+
+        <section class="challenge" data-level="iniciante" data-challenge="2">
+            <h2>Challenge Iniciante 2 — if/else e operador ternário <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> escolher o bloco correto com if/else e simplificar com ternário.</p>
+            <p><strong>Resumo do tema:</strong> `if/else` escolhe o primeiro bloco cuja condição seja verdadeira. O ternário é uma versão curta de `if/else`: <code>condição ? valorSeTrue : valorSeFalse</code>.</p>
+            <p class="expected">Complete as condições. A saída esperada é <code>Boa tarde</code>.</p>
+            <pre><code>
+<span class="line">const hora = 15;</span>
+<span class="line"></span>
+<span class="line">if (hora <input class="blank" data-answer=">="> 0 && hora <input class="blank" data-answer="<="> 11) {</span>
+<span class="line">    console.log('Bom dia');</span>
+<span class="line">} else if (hora <input class="blank" data-answer=">="> 12 && hora <input class="blank" data-answer="<="> 17) {</span>
+<span class="line">    console.log('Boa tarde');</span>
+<span class="line">} else if (hora <input class="blank" data-answer=">="> 18 && hora <input class="blank" data-answer="<="> 23) {</span>
+<span class="line">    console.log('Boa noite');</span>
+<span class="line">} else {</span>
+<span class="line">    console.log('Informe um horário válido');</span>
+<span class="line">}</span>
+            </code></pre>
+            <p class="expected">Complete o ternário. A saída esperada é <code>Usuário VIP</code>.</p>
+            <pre><code>
+<span class="line">const pontuacaoUsuario = 1000;</span>
+<span class="line">const nivelUsuario = pontuacaoUsuario <input class="blank" data-answer=">="> 1000</span>
+<span class="line">    ? 'Usuário VIP'</span>
+<span class="line">    : 'Usuário normal';</span>
+<span class="line">console.log(nivelUsuario);</span>
+            </code></pre>
+            <div class="actions">
+                <button class="check" type="button">Verificar challenge</button>
+                <button class="clear" type="button">Limpar</button>
+            </div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+
+        <section class="challenge" data-level="iniciante" data-challenge="3">
+            <h2>Challenge Iniciante 3 — switch/case dentro de função <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> transformar um número de dia em texto usando switch/case.</p>
+            <p><strong>Resumo do tema:</strong> `switch/case` compara um valor com vários casos. O `break` interrompe o switch; o `default` é usado quando nenhum caso corresponde.</p>
+            <p class="expected">Complete os números dos casos e os <code>break</code>. O <code>default</code> também precisa de <code>break</code>.</p>
+            <pre><code>
+<span class="line">function getDiaSemanaTexto(diaSemana) {</span>
+<span class="line">    let textoDia;</span>
+<span class="line"></span>
+<span class="line">    switch (diaSemana) {</span>
+<span class="line">        case <input class="blank small" data-answer="0">:</span>
+<span class="line">            textoDia = 'Domingo';</span>
+<span class="line">            <input class="blank medium" data-answer="break">;</span>
+<span class="line">        case <input class="blank small" data-answer="1">:</span>
+<span class="line">            textoDia = 'Segunda';</span>
+<span class="line">            <input class="blank medium" data-answer="break">;</span>
+<span class="line">        case <input class="blank small" data-answer="2">:</span>
+<span class="line">            textoDia = 'Terça';</span>
+<span class="line">            <input class="blank medium" data-answer="break">;</span>
+<span class="line">        case <input class="blank small" data-answer="3">:</span>
+<span class="line">            textoDia = 'Quarta';</span>
+<span class="line">            <input class="blank medium" data-answer="break">;</span>
+<span class="line">        case <input class="blank small" data-answer="4">:</span>
+<span class="line">            textoDia = 'Quinta';</span>
+<span class="line">            <input class="blank medium" data-answer="break">;</span>
+<span class="line">        case <input class="blank small" data-answer="5">:</span>
+<span class="line">            textoDia = 'Sexta';</span>
+<span class="line">            <input class="blank medium" data-answer="break">;</span>
+<span class="line">        case <input class="blank small" data-answer="6">:</span>
+<span class="line">            textoDia = 'Sábado';</span>
+<span class="line">            <input class="blank medium" data-answer="break">;</span>
+<span class="line">        default:</span>
+<span class="line">            textoDia = 'Dia inválido';</span>
+<span class="line">            <input class="blank medium" data-answer="break">;</span>
+<span class="line">    }</span>
+<span class="line"></span>
+<span class="line">    return textoDia;</span>
+<span class="line">}</span>
+            </code></pre>
+            <div class="actions">
+                <button class="check" type="button">Verificar challenge</button>
+                <button class="clear" type="button">Limpar</button>
+            </div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+        </section>
+
+        <!-- Bloco dos challenges intermediários. -->
+        <section class="level-block intermediate-block" data-level="intermediario">
+            <h2>Challenges Intermediários <button class="toggle-block" type="button" aria-label="Recolher todos os challenges" aria-expanded="true">▼</button></h2>
+
+        <section class="challenge" data-level="intermediario" data-challenge="1">
+            <h2>Challenge Intermediário 1 — Curto-circuito e lógica composta <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> combinar &&, || e ! e prever o valor retornado.</p>
+            <p><strong>Resumo do tema:</strong> `&&` para todas as condições verdadeiras, `||` para pelo menos uma condição verdadeira e `!` para inverter o resultado.</p>
+            <p class="expected">Complete as lacunas. Resultados esperados: <code>true</code>, <code>false</code>, <code>false</code>, <code>visitante</code>, <code>0</code>.</p>
+            <pre><code>
+<span class="line">const idade = 18;</span>
+<span class="line">const possuiIngresso = true;</span>
+<span class="line"></span>
+<span class="line">console.log(idade >= 18 <input class="blank" data-answer="&&"> possuiIngresso); // true</span>
+<span class="line">console.log(idade < 18 <input class="blank" data-answer="||"> !possuiIngresso); // false</span>
+<span class="line">console.log(!possuiIngresso); // false</span>
+<span class="line">console.log('' <input class="blank" data-answer="||"> 'visitante'); // visitante</span>
+<span class="line">console.log('Ana' <input class="blank" data-answer="&&"> 0 <input class="blank" data-answer="&&"> 'Maria'); // 0</span>
+            </code></pre>
+            <div class="actions"><button class="check" type="button">Verificar challenge</button><button class="clear" type="button">Limpar</button></div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+
+        <section class="challenge" data-level="intermediario" data-challenge="2">
+            <h2>Challenge Intermediário 2 — Condições compostas com if/else <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> decidir aprovação usando duas condições compostas.</p>
+            <p><strong>Resumo do tema:</strong> condições compostas usam `&&` ou `||`; o primeiro bloco verdadeiro é executado e os demais são ignorados.</p>
+            <p class="expected">Complete as condições. Para <code>nota = 7</code> e <code>frequencia = 75</code>, a saída deve ser <code>Aprovado</code>.</p>
+            <pre><code>
+<span class="line">const nota = 7;</span>
+<span class="line">const frequencia = 75;</span>
+<span class="line"></span>
+<span class="line">if (nota <input class="blank" data-answer=">="> 7 && frequencia <input class="blank" data-answer=">="> 75) {</span>
+<span class="line">    console.log('Aprovado');</span>
+<span class="line">} else if (nota <input class="blank" data-answer=">="> 5 || frequencia <input class="blank" data-answer=">="> 75) {</span>
+<span class="line">    console.log('Recuperação');</span>
+<span class="line">} else {</span>
+<span class="line">    console.log('Reprovado');</span>
+<span class="line">}</span>
+            </code></pre>
+            <div class="actions"><button class="check" type="button">Verificar challenge</button><button class="clear" type="button">Limpar</button></div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+
+        <section class="challenge" data-level="intermediario" data-challenge="3">
+            <h2>Challenge Intermediário 3 — Função com ternário e fallback <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> usar fallback e ternário dentro de uma função.</p>
+            <p><strong>Resumo do tema:</strong> uma função pode receber parâmetros, usar `||` como fallback e usar ternário para escolher um valor.</p>
+            <p class="expected">Complete a função. <code>getMensagem('', 10)</code> deve retornar <code>Visitante é experiente e tem 10 pontos.</code></p>
+            <pre><code>
+<span class="line">function getMensagem(nome, pontos) {</span>
+<span class="line">    const nomeFinal = nome <input class="blank" data-answer="||"> 'Visitante';</span>
+<span class="line">    const nivel = pontos <input class="blank" data-answer=">="> 10 ? 'experiente' : 'iniciante';</span>
+<span class="line">    return `${nomeFinal} é ${nivel} e tem ${pontos} pontos.`;</span>
+<span class="line">}</span>
+            </code></pre>
+            <div class="actions"><button class="check" type="button">Verificar challenge</button><button class="clear" type="button">Limpar</button></div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+
+        <section class="challenge" data-level="intermediario" data-challenge="4">
+            <h2>Challenge Intermediário 4 — Faixas compostas e decisão aninhada <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> classificar temperatura e umidade usando faixas compostas.</p>
+            <p><strong>Resumo do tema:</strong> `if/else if` verifica faixas; `&&` exige todas as partes e `||` aceita pelo menos uma.</p>
+            <p class="expected">Para temperatura 28 e umidade 60, a saída deve ser <code>Agradável</code>.</p>
+            <pre><code>
+<span class="line">const temperatura = 28;</span>
+<span class="line">const umidade = 60;</span>
+<span class="line"></span>
+<span class="line">if (temperatura <input class="blank" data-answer=">="> 35 <input class="blank" data-answer="||"> umidade <input class="blank" data-answer=">="> 90) {</span>
+<span class="line">    console.log('Alerta');</span>
+<span class="line">} else if (temperatura <input class="blank" data-answer=">="> 25 <input class="blank" data-answer="&&"> temperatura <input class="blank" data-answer="<"> 35 <input class="blank" data-answer="&&"> umidade <input class="blank" data-answer="<"> 90) {</span>
+<span class="line">    console.log('Agradável');</span>
+<span class="line">} else if (temperatura <input class="blank" data-answer=">="> 15 <input class="blank" data-answer="&&"> temperatura <input class="blank" data-answer="<"> 25) {</span>
+<span class="line">    console.log('Fresco');</span>
+<span class="line">} else {</span>
+<span class="line">    console.log('Frio');</span>
+<span class="line">}</span>
+            </code></pre>
+            <div class="actions"><button class="check" type="button">Verificar challenge</button><button class="clear" type="button">Limpar</button></div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+
+        <section class="challenge" data-level="intermediario" data-challenge="5">
+            <h2>Challenge Intermediário 5 — Validação de usuário com função <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> validar dados e decidir acesso usando retornos antecipados.</p>
+            <p><strong>Resumo do tema:</strong> `!` verifica ausência; `===` compara valor e tipo; `&&` exige todas as condições.</p>
+            <p class="expected"><code>getAcesso('admin', '1234', true)</code> deve retornar <code>Acesso liberado</code>.</p>
+            <pre><code>
+<span class="line">function getAcesso(usuario, senha, ativo) {</span>
+<span class="line">    if (!usuario <input class="blank" data-answer="||"> !senha) return 'Dados incompletos';</span>
+<span class="line">    const loginValido = usuario <input class="blank" data-answer="==="> 'admin' <input class="blank" data-answer="&&"> senha <input class="blank" data-answer="==="> '1234';</span>
+<span class="line">    if (loginValido <input class="blank" data-answer="&&"> ativo) return 'Acesso liberado';</span>
+<span class="line">    if (loginValido <input class="blank" data-answer="&&"> !ativo) return 'Conta desativada';</span>
+<span class="line">    return 'Acesso negado';</span>
+<span class="line">}</span>
+            </code></pre>
+            <div class="actions"><button class="check" type="button">Verificar challenge</button><button class="clear" type="button">Limpar</button></div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+
+        <section class="challenge" data-level="intermediario" data-challenge="6">
+            <h2>Challenge Intermediário 6 — Menu de operações com switch <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> usar switch para escolher uma operação matemática.</p>
+            <p><strong>Resumo do tema:</strong> cada `case` representa uma opção; `break` impede que o próximo caso execute.</p>
+            <p class="expected"><code>getOperacao(3, 4, 5)</code> deve retornar <code>20</code>.</p>
+            <pre><code>
+<span class="line">function getOperacao(codigo, a, b) {</span>
+<span class="line">    let resultado;</span>
+<span class="line">    switch (codigo) {</span>
+<span class="line">        case <input class="blank small" data-answer="1">:</span>
+<span class="line">            resultado = a <input class="blank small" data-answer="+"> b; <input class="blank medium" data-answer="break">;</span>
+<span class="line">        case <input class="blank small" data-answer="2">:</span>
+<span class="line">            resultado = a <input class="blank small" data-answer="-"> b; <input class="blank medium" data-answer="break">;</span>
+<span class="line">        case <input class="blank small" data-answer="3">:</span>
+<span class="line">            resultado = a <input class="blank small" data-answer="*"> b; <input class="blank medium" data-answer="break">;</span>
+<span class="line">        default:</span>
+<span class="line">            resultado = 'Operação inválida'; <input class="blank medium" data-answer="break">;</span>
+<span class="line">    }</span>
+<span class="line">    return resultado;</span>
+<span class="line">}</span>
+            </code></pre>
+            <div class="actions"><button class="check" type="button">Verificar challenge</button><button class="clear" type="button">Limpar</button></div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+        </section>
+
+        <!-- Bloco dos challenges avançados. -->
+        <section class="level-block advanced-block" data-level="avancado">
+            <h2>Challenges Avançados <button class="toggle-block" type="button" aria-label="Recolher todos os challenges" aria-expanded="true">▼</button></h2>
+
+        <section class="challenge" data-level="avancado" data-challenge="1">
+            <h2>Challenge Avançado 1 — Função de classificação com validação <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> validar nota antes de classificar em faixas.</p>
+            <p><strong>Resumo do tema:</strong> funções podem validar entradas antes de calcular; `if` com retornos antecipados evita código aninhado.</p>
+            <p class="expected">Complete a função. <code>getNivel(95)</code> deve retornar <code>Excelente</code>; <code>getNivel(-1)</code> deve retornar <code>Nota inválida</code>.</p>
+            <pre><code>
+<span class="line">function getNivel(nota) {</span>
+<span class="line">    if (nota <input class="blank" data-answer="<"> 0 <input class="blank" data-answer="||"> nota > 100) return 'Nota inválida';</span>
+<span class="line">    if (nota <input class="blank" data-answer=">="> 90) return 'Excelente';</span>
+<span class="line">    if (nota <input class="blank" data-answer=">="> 70) return 'Bom';</span>
+<span class="line">    if (nota <input class="blank" data-answer=">="> 50) return 'Regular';</span>
+<span class="line">    return 'Insuficiente';</span>
+<span class="line">}</span>
+            </code></pre>
+            <div class="actions"><button class="check" type="button">Verificar challenge</button><button class="clear" type="button">Limpar</button></div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+
+        <section class="challenge" data-level="avancado" data-challenge="2">
+            <h2>Challenge Avançado 2 — DOM, evento e conversão <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> capturar submit, impedir recarga e converter idade.</p>
+            <p><strong>Resumo do tema:</strong> DOM captura elementos; eventos recebem `event`; `preventDefault()` evita o comportamento padrão; `Number()` converte texto em número.</p>
+            <p class="expected">Complete o fluxo de submit. O campo <code>#idade</code> deve ser convertido em número.</p>
+            <pre><code>
+<span class="line">const form = document.<input class="blank" data-answer="querySelector">('.form');</span>
+<span class="line"></span>
+<span class="line">form.addEventListener('submit', function(event) {</span>
+<span class="line">    event.<input class="blank" data-answer="preventDefault">();</span>
+<span class="line">    const inputIdade = event.target.<input class="blank" data-answer="querySelector">('#idade');</span>
+<span class="line">    const idade = <input class="blank" data-answer="Number">(inputIdade.value);</span>
+<span class="line">    console.log(idade);</span>
+<span class="line">});</span>
+            </code></pre>
+            <div class="actions"><button class="check" type="button">Verificar challenge</button><button class="clear" type="button">Limpar</button></div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+
+        <section class="challenge" data-level="avancado" data-challenge="3">
+            <h2>Challenge Avançado 3 — Switch com função e default <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> transformar códigos em status usando switch e default.</p>
+            <p><strong>Resumo do tema:</strong> uma função pode usar `switch` para transformar códigos em textos; `break` interrompe o switch e `default` trata códigos desconhecidos.</p>
+            <p class="expected">Complete os cases. <code>getStatus(2)</code> deve retornar <code>Concluído</code>; <code>getStatus(9)</code> deve retornar <code>Desconhecido</code>.</p>
+            <pre><code>
+<span class="line">function getStatus(codigo) {</span>
+<span class="line">    switch (codigo) {</span>
+<span class="line">        case <input class="blank small" data-answer="0">:</span>
+<span class="line">            return 'Pendente';</span>
+<span class="line">        case <input class="blank small" data-answer="1">:</span>
+<span class="line">            return 'Em andamento';</span>
+<span class="line">        case <input class="blank small" data-answer="2">:</span>
+<span class="line">            return 'Concluído';</span>
+<span class="line">        default:</span>
+<span class="line">            return 'Desconhecido';</span>
+<span class="line">    }</span>
+<span class="line">}</span>
+            </code></pre>
+            <div class="actions"><button class="check" type="button">Verificar challenge</button><button class="clear" type="button">Limpar</button></div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+
+        <section class="challenge" data-level="avancado" data-challenge="4">
+            <h2>Challenge Avançado 4 — Formulário IMC com validação <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> capturar dados, validar, calcular IMC e classificar.</p>
+            <p><strong>Resumo do tema:</strong> evento submit, `preventDefault`, `Number`, `||`, `if/else` e faixas.</p>
+            <p class="expected">Peso 70 e altura 1.75 devem produzir <code>Normal</code>.</p>
+            <pre><code>
+<span class="line">const form = document.<input class="blank" data-answer="querySelector">('.form');</span>
+<span class="line">form.addEventListener('submit', function(event) {</span>
+<span class="line">    event.<input class="blank" data-answer="preventDefault">();</span>
+<span class="line">    const peso = <input class="blank" data-answer="Number">(event.target.<input class="blank" data-answer="querySelector">('#peso').value);</span>
+<span class="line">    const altura = <input class="blank" data-answer="Number">(event.target.<input class="blank" data-answer="querySelector">('#altura').value);</span>
+<span class="line">    if (!peso <input class="blank" data-answer="||"> !altura) return;</span>
+<span class="line">    const imc = peso / altura ** 2;</span>
+<span class="line">    if (imc <input class="blank" data-answer="<"> 18.5) console.log('Abaixo');</span>
+<span class="line">    else if (imc <input class="blank" data-answer=">="> 18.5 <input class="blank" data-answer="&&"> imc <input class="blank" data-answer="<"> 25) console.log('Normal');</span>
+<span class="line">    else if (imc <input class="blank" data-answer=">="> 25) console.log('Acima');</span>
+<span class="line">});</span>
+            </code></pre>
+            <div class="actions"><button class="check" type="button">Verificar challenge</button><button class="clear" type="button">Limpar</button></div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+
+        <section class="challenge" data-level="avancado" data-challenge="5">
+            <h2>Challenge Avançado 5 — Entrada composta com permissões <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> validar nome/idade e decidir entrada com permissão composta.</p>
+            <p><strong>Resumo do tema:</strong> `&&` exige todas; `||` aceita uma alternativa; ternário escolhe o resultado.</p>
+            <p class="expected">Nome Ana, idade 20 e permissão marcada devem produzir <code>Entrada liberada</code>.</p>
+            <pre><code>
+<span class="line">const form = document.<input class="blank" data-answer="querySelector">('.form');</span>
+<span class="line">form.addEventListener('submit', function(event) {</span>
+<span class="line">    event.<input class="blank" data-answer="preventDefault">();</span>
+<span class="line">    const nome = event.target.<input class="blank" data-answer="querySelector">('#nome').value;</span>
+<span class="line">    const idade = <input class="blank" data-answer="Number">(event.target.<input class="blank" data-answer="querySelector">('#idade').value);</span>
+<span class="line">    const permissao = event.target.<input class="blank" data-answer="querySelector">('#permissao').checked;</span>
+<span class="line">    if (!nome <input class="blank" data-answer="||"> idade <input class="blank" data-answer="<="> 0) return;</span>
+<span class="line">    const podeEntrar = idade <input class="blank" data-answer=">="> 18 <input class="blank" data-answer="&&"> (permissao <input class="blank" data-answer="||"> idade <input class="blank" data-answer=">="> 21);</span>
+<span class="line">    const resultado = podeEntrar <input class="blank" data-answer="?"> 'Entrada liberada' : 'Entrada negada';</span>
+<span class="line">    console.log(resultado);</span>
+<span class="line">});</span>
+            </code></pre>
+            <div class="actions"><button class="check" type="button">Verificar challenge</button><button class="clear" type="button">Limpar</button></div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+
+        <section class="challenge" data-level="avancado" data-challenge="6">
+            <h2>Challenge Avançado 6 — Status, pontos e classificação composta <button class="toggle-challenge" type="button" aria-label="Recolher challenge" aria-expanded="true">▼</button></h2>
+            <p class="objective"><strong>Objetivo:</strong> combinar switch, comparação estrita e condições compostas.</p>
+            <p><strong>Resumo do tema:</strong> switch transforma código em status; depois `if` usa status e pontos para classificar.</p>
+            <p class="expected"><code>getResultado(1, 120)</code> deve retornar <code>Premium</code>; <code>getResultado(2, 80)</code> deve retornar <code>Participante</code>.</p>
+            <pre><code>
+<span class="line">function getResultado(codigo, pontos) {</span>
+<span class="line">    let status;</span>
+<span class="line">    switch (codigo) {</span>
+<span class="line">        case <input class="blank small" data-answer="1">:</span>
+<span class="line">            status = 'Ativo'; <input class="blank medium" data-answer="break">;</span>
+<span class="line">        case <input class="blank small" data-answer="2">:</span>
+<span class="line">            status = 'Pausado'; <input class="blank medium" data-answer="break">;</span>
+<span class="line">        default:</span>
+<span class="line">            status = 'Inativo'; <input class="blank medium" data-answer="break">;</span>
+<span class="line">    }</span>
+<span class="line">    if (status <input class="blank" data-answer="==="> 'Ativo' <input class="blank" data-answer="&&"> pontos <input class="blank" data-answer=">="> 100) return 'Premium';</span>
+<span class="line">    if (status <input class="blank" data-answer="==="> 'Ativo' <input class="blank" data-answer="||"> pontos <input class="blank" data-answer=">="> 50) return 'Participante';</span>
+<span class="line">    return 'Sem acesso';</span>
+<span class="line">}</span>
+            </code></pre>
+            <div class="actions"><button class="check" type="button">Verificar challenge</button><button class="clear" type="button">Limpar</button></div>
+            <div class="result" aria-live="polite"></div>
+        </section>
+        </section>
+    </main>
+
+        <!-- O JavaScript fica separado para facilitar a leitura e manutencao. -->
+    <script src="./challenges.js"></script>
+</body>
+</html>
